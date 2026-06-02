@@ -1,283 +1,271 @@
-# Chaos Chess ♟️⚡
-
 <div align="center">
 
-```text
- ██████╗██╗  ██╗ █████╗  ██████╗ ███████╗
-██╔════╝██║  ██║██╔══██╗██╔═══██╗██╔════╝
-██║     ███████║███████║██║   ██║███████╗
-██║     ██╔══██║██╔══██║██║   ██║╚════██║
-╚██████╗██║  ██║██║  ██║╚██████╔╝███████║
- ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝
-                                          
- ██████╗██╗  ██╗███████╗███████╗███████╗
-██╔════╝██║  ██║██╔════╝██╔════╝██╔════╝
-██║     ███████║█████╗  ███████╗███████╗
-██║     ██╔══██║██╔══╝  ╚════██║╚════██║
-╚██████╗██║  ██║███████╗███████║███████║
- ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝
-```
+<br/>
 
-**Chess. But the universe is actively trying to ruin your game.**
+<img src="https://raw.githubusercontent.com/rishitbajaj/chaos-chess/main/public/favicon.ico" width="64" height="64" alt="logo" />
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge\&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?style=for-the-badge\&logo=tailwindcss\&logoColor=white)
-![Zustand](https://img.shields.io/badge/Zustand-state-FF6B35?style=for-the-badge)
-![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=for-the-badge\&logo=vercel)
+# ⚔ Chaos Chess
 
-### 🚀 Live Demo
+### Chess. But the universe is actively trying to ruin your game.
 
-🎮 **Play Now:**
-https://chaos-chess-tau.vercel.app/
+<br/>
 
-[**Play Live →**](https://chaos-chess-tau.vercel.app/) • [Report Bug](https://github.com/rishitbajaj/chaos-chess/issues) • [Request Feature](https://github.com/rishitbajaj/chaos-chess/issues)
+[![Live Demo](https://img.shields.io/badge/▶%20PLAY%20LIVE-chaos--chess--tau.vercel.app-c9a84c?style=for-the-badge&logoColor=white)](https://chaos-chess-tau.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-rishitbajaj%2Fchaos--chess-181717?style=for-the-badge&logo=github)](https://github.com/rishitbajaj/chaos-chess)
+[![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/rishitbajaj/chaos-chess)
+
+<br/>
+
+[![Next.js](https://img.shields.io/badge/Next.js_16-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Zustand](https://img.shields.io/badge/Zustand-FF6B35?style=flat-square)](https://zustand-demo.pmnd.rs)
+[![chess.js](https://img.shields.io/badge/chess.js-16a34a?style=flat-square)](https://github.com/jhlywa/chess.js)
+[![Edge Runtime](https://img.shields.io/badge/Edge_Runtime-7c3aed?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/docs/functions/edge-functions)
+
+<br/>
+
+> Two players. One board. Fourteen ways the universe can break everything.  
+> Every move risks triggering a chaos event — explosions, teleports, fire, frozen pieces,  
+> allegiance swaps, surprise queens, and more. The longer nothing happens, the worse it gets.
+
+<br/>
+
+---
 
 </div>
 
----
+<br/>
 
-## 📖 What is Chaos Chess?
+## 🎮 Play Now
 
-Chaos Chess is a fully playable two-player chess game where every move has a chance of triggering a wild board-altering event.
+**[→ chaos-chess-tau.vercel.app](https://chaos-chess-tau.vercel.app/)**
 
-Pawns explode. Pieces teleport. The board mirrors itself. Queens appear out of nowhere.
+No account. No install. Open the link, sit across from a friend, and watch a perfectly normal chess game slowly descend into beautiful madness.
 
-The longer the game stays stable, the more likely chaos becomes. No match stays normal for long.
-
-Built with a modern full-stack architecture using:
-
-* Next.js App Router
-* TypeScript
-* Zustand
-* chess.js
-* Tailwind CSS
-* Vercel Edge Runtime
+<br/>
 
 ---
 
-## ⚡ Chaos Events
+## ⚡ The 14 Chaos Events
 
-| Event                | Rarity    | Effect                                            |
-| -------------------- | --------- | ------------------------------------------------- |
-| 💥 Pawn Explosion    | Common    | Adjacent pawns detonate and destroy nearby pieces |
-| 🌀 Chaos Teleport    | Common    | Random piece teleports to an empty square         |
-| ❄️ Deep Freeze       | Common    | Pieces become frozen for multiple turns           |
-| 🔥 Hellfire          | Common    | Burning squares destroy pieces standing on them   |
-| ♟ Pawn Army          | Common    | Extra pawns appear in the center                  |
-| 👻 Vanishing Act     | Common    | A random piece disappears                         |
-| 🔄 Allegiance Swap   | Rare      | Pieces randomly switch sides                      |
-| ✨ Piece Cloned       | Rare      | A random piece duplicates itself                  |
-| 👑 Chaos Promotion   | Rare      | Random pawn gets promoted                         |
-| 🪞 Mirror World      | Rare      | Board flips horizontally                          |
-| 🃏 Back Rank Shuffle | Rare      | Back rank pieces are rearranged                   |
-| 🌫️ Fog of War       | Rare      | Squares become hidden temporarily                 |
-| ⏳ Time Warp          | Rare      | Piece moves toward its original side              |
-| ♛ Surprise Queen     | Legendary | A brand-new queen appears                         |
+Events are weighted by rarity. The chaos chance starts at **22%** per move and climbs **+6% every quiet turn**, capping at 90%. The board *will* break eventually.
 
-> Chaos starts at **22% probability** and increases by **6%** whenever no event occurs, up to a maximum of **90%**.
+<br/>
 
----
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Rarity</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>💥 Pawn Explosion</td><td><code>common</code></td><td>Adjacent pawns detonate, destroying all nearby pieces</td></tr>
+<tr><td>🌀 Chaos Teleport</td><td><code>common</code></td><td>A random piece jumps to a random empty square</td></tr>
+<tr><td>❄️ Deep Freeze</td><td><code>common</code></td><td>Several pieces are frozen solid — can't move for 2 turns</td></tr>
+<tr><td>🔥 Hellfire</td><td><code>common</code></td><td>Burning squares incinerate pieces standing on them</td></tr>
+<tr><td>♟ Pawn Army</td><td><code>common</code></td><td>A wave of new pawns floods the 5th rank</td></tr>
+<tr><td>👻 Vanishing Act</td><td><code>common</code></td><td>A random non-king piece ceases to exist</td></tr>
+<tr><td>🔄 Allegiance Swap</td><td><code>rare</code></td><td>Some pieces randomly switch sides</td></tr>
+<tr><td>✨ Piece Cloned</td><td><code>rare</code></td><td>A random piece duplicates itself onto the board</td></tr>
+<tr><td>👑 Chaos Promotion</td><td><code>rare</code></td><td>The chaos gods promote a random pawn mid-game</td></tr>
+<tr><td>🪞 Mirror World</td><td><code>rare</code></td><td>The entire board flips horizontally</td></tr>
+<tr><td>🃏 Back Rank Shuffle</td><td><code>rare</code></td><td>One side's back rank is randomly rearranged</td></tr>
+<tr><td>🌫️ Fog of War</td><td><code>rare</code></td><td>Random squares are obscured — hidden for 3 turns</td></tr>
+<tr><td>⏳ Time Warp</td><td><code>rare</code></td><td>A piece teleports back toward its starting half</td></tr>
+<tr><td>♛ Surprise Queen</td><td>✨ <strong>legendary</strong></td><td>A brand-new queen materializes from thin air</td></tr>
+</tbody>
+</table>
 
-## 🎮 Features
-
-### Chess Engine
-
-* Complete legal chess implementation
-* Castling
-* En Passant
-* Pawn Promotion
-* Check Detection
-* Checkmate Detection
-* Stalemate Detection
-
-### Gameplay
-
-* Drag-and-drop movement
-* Click-to-move support
-* Move highlighting
-* Animated effects
-* Live chaos meter
-* Move history log
-* Game statistics
-* Event tracking
-
-### Visual Effects
-
-* Fire effects
-* Frozen pieces
-* Fog overlays
-* Check indicators
-* Last move highlights
-* Selected piece glow
+<br/>
 
 ---
 
-## 🛠️ Tech Stack
+## ✨ Features
 
-```bash
-Next.js 16
-TypeScript 5
-Tailwind CSS v4
-Zustand
-chess.js
-Vercel Edge Runtime
+```
+♟  Full legal chess        Castling, en passant, promotion, check, checkmate, stalemate
+🖱  Drag and drop           Grab pieces with pointer events — custom ghost follows cursor  
+👆  Click to move           Tap piece → valid moves highlight → tap destination
+👑  Promotion modal         Choose Queen / Rook / Bishop / Knight inline
+⚠  Check detection         King square pulses red when under attack
+🔥  Board effects           Fire flicker, ice shimmer, fog overlay, last-move highlights
+📈  Live chaos meter        Animated gradient bar showing current event probability
+📋  Move log                Full two-column PGN-style history
+🏆  Game stats              Moves, events, events-per-move, chaos rating
+☁  Edge API routes          /api/chaos-event + /api/game-summary on Vercel's edge network
 ```
 
+<br/>
+
 ---
 
-## 📂 Project Structure
+## 🛠 Tech Stack
 
-```bash
+| Layer | Technology | Why |
+|-------|-----------|-----|
+| Framework | **Next.js 16** (App Router) | Server components, edge runtime, file-based routing |
+| Language | **TypeScript 5** | Fully typed — zero `any` |
+| Styling | **Tailwind CSS v4** | Utility classes + custom CSS variable design tokens |
+| State | **Zustand** | Lightweight, zero boilerplate, no context hell |
+| Chess engine | **chess.js** | Battle-tested FEN parsing and legal move generation |
+| Deployment | **Vercel** | Edge functions, instant preview deploys on every push |
+
+<br/>
+
+---
+
+## 📁 Project Structure
+
+```
 chaos-chess/
 │
 ├── app/
 │   ├── api/
-│   │   ├── chaos-event/
-│   │   └── game-summary/
-│   ├── globals.css
+│   │   ├── chaos-event/route.ts      ← Edge API: trigger & apply a chaos event
+│   │   └── game-summary/route.ts     ← Edge API: post-game stats endpoint
+│   ├── globals.css                   ← Design tokens + animation keyframes
 │   ├── layout.tsx
 │   └── page.tsx
 │
 ├── components/
-│   ├── ChessGame.tsx
+│   ├── ChessGame.tsx                 ← Root layout + sticky navbar
 │   ├── board/
-│   │   ├── Board.tsx
-│   │   ├── PromotionModal.tsx
-│   │   └── GameOverModal.tsx
-│   │
+│   │   ├── Board.tsx                 ← Grid, SVG pieces, drag-and-drop, all effects
+│   │   ├── PromotionModal.tsx        ← Pawn promotion picker overlay
+│   │   └── GameOverModal.tsx         ← End-game stats overlay
 │   └── panels/
-│       ├── LeftPanel.tsx
-│       └── RightPanel.tsx
+│       ├── LeftPanel.tsx             ← Player cards, captured pieces, chaos meter
+│       └── RightPanel.tsx            ← Actions, last event card, move log, legend
 │
 ├── lib/
-│   ├── chaos.ts
-│   ├── pieces.ts
-│   └── utils.ts
+│   ├── chaos.ts                      ← 14 chaos events + mutation engine
+│   ├── pieces.ts                     ← Lichess cburnett SVG piece definitions
+│   └── utils.ts                      ← Square ↔ row/col helpers
 │
 ├── store/
-│   └── gameStore.ts
+│   └── gameStore.ts                  ← Zustand store — full game lifecycle
 │
 └── types/
-    └── index.ts
+    └── index.ts                      ← Shared TypeScript interfaces
 ```
+
+<br/>
 
 ---
 
-## 🚀 Getting Started
+## 🧠 How the Chaos Engine Works
 
-### Clone Repository
+Every move rolls against the current probability. If it fires, an event is picked by rarity weight, mutates the FEN string directly, validates that both kings still exist, and returns the new board state.
+
+```
+move made
+    │
+    ▼
+shouldTriggerChaos(streak)
+    │
+    ├── no  →  streak++, nothing happens
+    │
+    └── yes →  pickRandomEvent()  ←── weighted: common ×3 · rare ×2 · legendary ×1
+                    │
+                    ▼
+               applyChaosEvent(eventId, fen, fireCells, frozenCells, fogCells)
+                    │
+                    ├── parse FEN → mutate board array → re-serialize FEN
+                    ├── safety check: both kings still present?
+                    └── return { fen, fireCells, frozenCells, fogCells, detail }
+                    │
+                    ▼
+               new Chess(fen)  ←── re-validate with chess.js
+                    │
+                    ▼
+               Zustand store updated  →  React re-renders board
+```
+
+<br/>
+
+---
+
+## 🚀 Run Locally
 
 ```bash
+# Clone the repo
 git clone https://github.com/rishitbajaj/chaos-chess.git
 cd chaos-chess
-```
 
-### Install Dependencies
-
-```bash
+# Install dependencies
 npm install
-```
 
-### Run Development Server
-
-```bash
+# Start dev server
 npm run dev
 ```
 
-Visit:
+Open [http://localhost:3000](http://localhost:3000). No environment variables. No database. No accounts needed.
 
-```text
-http://localhost:3000
+```bash
+# Build for production
+npm run build && npm run start
 ```
+
+<br/>
 
 ---
 
-## 🏗️ Production Build
+## ☁️ Deploy Your Own
+
+**One-click:**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/rishitbajaj/chaos-chess)
+
+**Or via CLI:**
 
 ```bash
-npm run build
-npm run start
-```
-
----
-
-## ☁️ Deploy on Vercel
-
-```bash
-npm install -g vercel
+npm i -g vercel
 vercel
 ```
 
-Or connect your GitHub repository directly to Vercel for automatic deployments.
+Vercel auto-detects Next.js. Edge runtime on the API routes works out of the box. Every push to `main` triggers a new deployment.
+
+<br/>
 
 ---
 
-## 🎨 Design System
+## 🎨 Design Tokens
+
+All colors are CSS custom properties — swap the whole theme by editing six lines in `globals.css`:
 
 ```css
---bg: #0d0d14;
---bg2: #12121c;
---gold: #c9a84c;
---sq-light: #f0d9b5;
---sq-dark: #b58863;
---sq-sel: #f6f669;
---sq-last: #cdd16a;
+--bg:       #0d0d14;   /* page background       */
+--bg2:      #12121c;   /* card background        */
+--gold:     #c9a84c;   /* primary accent         */
+--sq-light: #f0d9b5;   /* light board squares    */
+--sq-dark:  #b58863;   /* dark board squares     */
+--sq-sel:   #f6f669;   /* selected piece         */
+--sq-last:  #cdd16a;   /* last move highlight    */
 ```
 
----
-
-## 🧠 Chaos Engine Logic
-
-```text
-Move Made
-    │
-    ▼
-Should Trigger Chaos?
-    │
- ┌──┴──┐
- │     │
-No    Yes
- │     │
- ▼     ▼
-Increase  Pick Random Event
-Streak        │
-              ▼
-       Apply Event
-              │
-              ▼
-        Validate Board
-              │
-              ▼
-        Update Store
-              │
-              ▼
-         Re-render UI
-```
-
-Events are selected using weighted rarity probabilities:
-
-* Common → 3x weight
-* Rare → 2x weight
-* Legendary → 1x weight
+<br/>
 
 ---
 
 ## 📜 License
 
-MIT License
+MIT — fork it, break it, make it yours.
 
-Feel free to use, modify, and distribute this project.
+<br/>
 
 ---
 
 <div align="center">
 
-### ♟️⚡ Ready for some chaos?
+Made with ☕ and an unhealthy obsession with breaking chess rules.
 
-**Play Here:**
-https://chaos-chess-tau.vercel.app/
+**[⚔ Play at chaos-chess-tau.vercel.app](https://chaos-chess-tau.vercel.app/)**
 
-Built with ☕, TypeScript, and an unhealthy obsession with breaking chess.
+<br/>
+
+If this made you laugh, lose, or rage-quit — give it a ⭐
 
 </div>
