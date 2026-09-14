@@ -2,22 +2,36 @@
 import { useGameStore } from "@/store/gameStore";
 
 export default function GameOverModal() {
-  const { isGameOver, winner, isCheckmate, isStalemate, totalChaosEvents, moveCount, resetGame } = useGameStore();
+  const { isGameOver, winner, isCheckmate, drawReason, totalChaosEvents, moveCount, resetGame } = useGameStore();
   if (!isGameOver) return null;
   const wW = winner==="w";
   const emoji = isCheckmate ? (wW?"♔":"♚") : "🤝";
-  const title = isCheckmate ? `${wW?"White":"Black"} Wins!` : "Stalemate";
-  const sub   = isCheckmate ? `Checkmate after ${moveCount} moves` : "No legal moves — Draw";
+  const drawLabels = {
+    "stalemate": ["Stalemate", "No legal moves — Draw"],
+    "insufficient-material": ["Draw", "Insufficient material"],
+    "threefold-repetition": ["Draw", "Threefold repetition"],
+    "fifty-move": ["Draw", "Fifty-move rule"],
+    "draw": ["Draw", "Game drawn"],
+  } as const;
+  const [drawTitle, drawSubtitle] = drawReason ? drawLabels[drawReason] : ["Draw", "Game drawn"];
+  const title = isCheckmate ? `${wW?"White":"Black"} Wins!` : drawTitle;
+  const sub   = isCheckmate ? `Checkmate after ${moveCount - 1} half-moves` : drawSubtitle;
   const rating = totalChaosEvents>8 ? "🔥 Absolute Madness" : totalChaosEvents>5 ? "⚡ Legendary Chaos" : totalChaosEvents>2 ? "💥 Moderate Mayhem" : "😐 Surprisingly Calm";
 
   return (
-    <div style={{ position:"fixed",inset:0,zIndex:200,background:"rgba(0,0,0,.9)",backdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center" }}>
-      <div style={{ background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:20,padding:"52px 44px",textAlign:"center",maxWidth:400,width:"90%",boxShadow:"0 0 100px rgba(0,0,0,.7)" }}>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="game-over-title"
+      className="modal-overlay"
+      style={{ position:"fixed",inset:0,zIndex:200,background:"rgba(0,0,0,.9)",backdropFilter:"blur(12px)",display:"flex",alignItems:"center",justifyContent:"center" }}
+    >
+      <div className="modal-card" style={{ background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:20,padding:"52px 44px",textAlign:"center",maxWidth:400,width:"90%",boxShadow:"0 0 100px rgba(0,0,0,.7)" }}>
         {/* Badge */}
         <div style={{ width:90,height:90,borderRadius:"50%",margin:"0 auto 20px",background:"var(--bg3)",border:"2px solid var(--gold-dim)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:46,boxShadow:"0 0 30px rgba(201,168,76,.25)" }}>
           {emoji}
         </div>
-        <div style={{ fontSize:30,fontWeight:800,color:"var(--gold)",letterSpacing:"-.01em",marginBottom:8 }}>{title}</div>
+        <div id="game-over-title" style={{ fontSize:30,fontWeight:800,color:"var(--gold)",letterSpacing:"-.01em",marginBottom:8 }}>{title}</div>
         <div style={{ fontSize:14,color:"var(--text2)",marginBottom:6 }}>{sub}</div>
         <div style={{ fontSize:13,color:"var(--text3)",marginBottom:28 }}>{rating}</div>
 
@@ -31,7 +45,7 @@ export default function GameOverModal() {
           ))}
         </div>
 
-        <button onClick={resetGame} style={{
+        <button type="button" autoFocus onClick={resetGame} style={{
           width:"100%",padding:14,borderRadius:10,
           border:"1px solid var(--gold-dim)",background:"rgba(201,168,76,.09)",
           color:"var(--gold)",cursor:"pointer",fontSize:13,fontWeight:800,

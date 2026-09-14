@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { useGameStore } from "@/store/gameStore";
 import { getPieceSvg } from "@/lib/pieces";
 
@@ -11,19 +12,45 @@ const OPTIONS = [
 
 export default function PromotionModal() {
   const { promotionPending, makeMove, selectedSquare, dismissPromotion } = useGameStore();
+  useEffect(() => {
+    if (!promotionPending) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dismissPromotion();
+        return;
+      }
+      const piece = event.key.toLowerCase();
+      if (!selectedSquare || !["q", "r", "b", "n"].includes(piece)) return;
+      event.preventDefault();
+      const from = `${String.fromCharCode(97+selectedSquare.col)}${8-selectedSquare.row}`;
+      makeMove(from, promotionPending.square, piece);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [dismissPromotion, makeMove, promotionPending, selectedSquare]);
+
   if (!promotionPending) return null;
   const { color, square } = promotionPending;
 
   return (
-    <div style={{ position:"fixed", inset:0, zIndex:100, background:"rgba(0,0,0,.85)", backdropFilter:"blur(8px)", display:"flex", alignItems:"center", justifyContent:"center" }}>
-      <div style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:16, padding:"28px 32px", textAlign:"center", boxShadow:"0 0 60px rgba(0,0,0,.6)" }}>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promotion-title"
+      className="modal-overlay"
+      style={{ position:"fixed", inset:0, zIndex:100, background:"rgba(0,0,0,.85)", backdropFilter:"blur(8px)", display:"flex", alignItems:"center", justifyContent:"center" }}
+    >
+      <div className="modal-card promotion-card" style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:16, padding:"28px 32px", textAlign:"center", boxShadow:"0 0 60px rgba(0,0,0,.6)" }}>
         <div style={{ fontSize:10, fontWeight:700, letterSpacing:".2em", textTransform:"uppercase", color:"var(--text3)", marginBottom:6 }}>Pawn Promotion</div>
-        <div style={{ fontSize:20, fontWeight:800, color:"var(--gold)", marginBottom:20 }}>Choose a piece</div>
-        <div style={{ display:"flex", gap:12 }}>
+        <div id="promotion-title" style={{ fontSize:20, fontWeight:800, color:"var(--gold)", marginBottom:20 }}>Choose a piece</div>
+        <div className="promotion-options" style={{ display:"flex", gap:12 }}>
           {OPTIONS.map(({type,label})=>{
             const key = color+type;
             return (
               <button key={type}
+                autoFocus={type === "Q"}
+                type="button"
                 onClick={()=>{
                   if (!selectedSquare) return;
                   const from = `${String.fromCharCode(97+selectedSquare.col)}${8-selectedSquare.row}`;
@@ -39,7 +66,7 @@ export default function PromotionModal() {
             );
           })}
         </div>
-        <button onClick={dismissPromotion} style={{ marginTop:14, background:"none", border:"none", color:"var(--text3)", cursor:"pointer", fontSize:11 }}>Cancel</button>
+        <button type="button" onClick={dismissPromotion} style={{ marginTop:14, background:"none", border:"none", color:"var(--text3)", cursor:"pointer", fontSize:11 }}>Cancel</button>
       </div>
     </div>
   );

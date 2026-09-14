@@ -7,12 +7,13 @@ import GameOverModal from "@/components/board/GameOverModal";
 import { useGameStore } from "@/store/gameStore";
 
 export default function ChessGame() {
-  const { resetGame, forceChaos, isGameOver, turn, moveCount } = useGameStore();
+  const { resetGame, forceChaos, isGameOver, promotionPending, turn, moveCount } = useGameStore();
+  const modalOpen = isGameOver || promotionPending !== null;
   return (
-    <div style={{ minHeight:"100vh", background:"var(--bg)", display:"flex", flexDirection:"column" }}>
+    <div className="app-shell" style={{ minHeight:"100vh", background:"var(--bg)", display:"flex", flexDirection:"column" }}>
 
       {/* ── Navbar ── */}
-      <nav style={{
+      <nav className="game-nav" inert={modalOpen || undefined} style={{
         height:56, borderBottom:"1px solid var(--border)",
         background:"rgba(13,13,20,.96)", backdropFilter:"blur(16px)",
         position:"sticky", top:0, zIndex:50,
@@ -27,36 +28,36 @@ export default function ChessGame() {
             display:"flex", alignItems:"center", justifyContent:"center",
             fontSize:18, boxShadow:"0 2px 8px rgba(201,168,76,.3)",
           }}>⚔</div>
-          <div>
+          <div className="brand-copy">
             <div style={{ fontWeight:800, fontSize:16, color:"var(--text)", letterSpacing:".02em" }}>
               Chaos Chess
             </div>
-            <div style={{ fontSize:10, color:"var(--text3)", letterSpacing:".14em", textTransform:"uppercase" }}>
+            <div className="brand-subtitle" style={{ fontSize:10, color:"var(--text3)", letterSpacing:".14em", textTransform:"uppercase" }}>
               Two Players · Local Multiplayer
             </div>
           </div>
         </div>
 
         {/* Center — turn pill */}
-        <div style={{
+        <div className="turn-pill" style={{
           padding:"5px 18px", borderRadius:999,
           background: isGameOver ? "rgba(201,168,76,.1)" : turn==="w" ? "rgba(240,217,181,.08)" : "rgba(30,20,10,.5)",
           border:`1px solid ${isGameOver ? "var(--gold-dim)" : turn==="w" ? "rgba(240,217,181,.25)" : "rgba(181,136,99,.3)"}`,
           fontSize:12, fontWeight:600, color: isGameOver ? "var(--gold)" : "var(--text2)",
           letterSpacing:".05em",
         }}>
-          {isGameOver ? "Game Over" : `${turn==="w"?"⬜ White":"⬛ Black"} · Move ${moveCount}`}
+          {isGameOver ? "Game Over" : `${turn==="w"?"⬜ White":"⬛ Black"} · Move ${Math.floor((moveCount + 1) / 2)}`}
         </div>
 
         {/* Right buttons */}
-        <div style={{ display:"flex", gap:8 }}>
-          <NavBtn onClick={() => !isGameOver && forceChaos()} color="#7c3aed" label="⚡ Chaos" />
-          <NavBtn onClick={resetGame} color="#c9a84c" label="⚔ New Game" />
+        <div className="nav-actions" style={{ display:"flex", gap:8 }}>
+          <NavBtn onClick={forceChaos} color="#7c3aed" icon="⚡" label="Chaos" disabled={isGameOver || modalOpen} />
+          <NavBtn onClick={resetGame} color="#c9a84c" icon="⚔" label="New Game" />
         </div>
       </nav>
 
       {/* ── Main ── */}
-      <main style={{
+      <main className="game-main" inert={modalOpen || undefined} style={{
         flex:1, display:"flex", alignItems:"flex-start", justifyContent:"center",
         gap:20, padding:"24px 16px 48px", flexWrap:"wrap",
       }}>
@@ -71,17 +72,18 @@ export default function ChessGame() {
   );
 }
 
-function NavBtn({ onClick, color, label }: { onClick:()=>void; color:string; label:string }) {
+function NavBtn({ onClick, color, icon, label, disabled=false }: { onClick:()=>void; color:string; icon:string; label:string; disabled?:boolean }) {
   return (
-    <button onClick={onClick} style={{
+    <button type="button" className="nav-button" aria-label={label} onClick={onClick} disabled={disabled} style={{
       padding:"7px 16px", borderRadius:6,
       border:`1px solid ${color}44`, background:`${color}12`,
-      color, fontSize:12, fontWeight:600, cursor:"pointer",
+      color, fontSize:12, fontWeight:600, cursor:disabled?"not-allowed":"pointer",
+      opacity:disabled ? 0.5 : 1,
       letterSpacing:".05em", fontFamily:"inherit",
       transition:"all .15s",
     }}
       onMouseEnter={e=>{ const b=e.currentTarget as HTMLElement; b.style.background=`${color}25`; b.style.borderColor=color; }}
       onMouseLeave={e=>{ const b=e.currentTarget as HTMLElement; b.style.background=`${color}12`; b.style.borderColor=`${color}44`; }}
-    >{label}</button>
+    ><span aria-hidden="true">{icon}</span> <span className="nav-button-label">{label}</span></button>
   );
 }

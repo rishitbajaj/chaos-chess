@@ -1,6 +1,6 @@
 import { Chess } from "chess.js";
-import type { ChaosEvent, ChaosEventId, ChaosEventResult } from "@/types";
-import { indexToSquare, squareToIndex } from "./utils";
+import type { ChaosEvent, ChaosEventId } from "@/types";
+import { indexToSquare } from "./utils";
 
 export const CHAOS_EVENTS: Record<ChaosEventId, ChaosEvent> = {
   explode: {
@@ -91,7 +91,7 @@ export const CHAOS_EVENTS: Record<ChaosEventId, ChaosEvent> = {
     description: "One side's back rank is randomly rearranged.",
     flavor: "Who put the rook there?",
     cls: "fire",
-    rarity: "common",
+    rarity: "rare",
   },
   extra_queen: {
     id: "extra_queen",
@@ -137,6 +137,8 @@ export interface ChaosMutationResult {
   fireCells: number[];
   frozenCells: number[];
   fogCells: number[];
+  removedPieces: string[];
+  boardMutated: boolean;
 }
 
 function fenToBoard(fen: string): (string | null)[][] {
@@ -176,6 +178,28 @@ function getFenRest(fen: string): string {
   return fen.split(" ").slice(1).join(" ");
 }
 
+function normalizedFen(
+  board: (string | null)[][],
+  rest: string,
+  boardMutated: boolean
+): string {
+  if (!boardMutated) return boardToFen(board, rest);
+
+  const [turn = "w", priorCastling = "-", , , fullmove = "1"] = rest.split(" ");
+  let castling = "";
+  if (board[7][4] === "K") {
+    if (priorCastling.includes("K") && board[7][7] === "R") castling += "K";
+    if (priorCastling.includes("Q") && board[7][0] === "R") castling += "Q";
+  }
+  if (board[0][4] === "k") {
+    if (priorCastling.includes("k") && board[0][7] === "r") castling += "k";
+    if (priorCastling.includes("q") && board[0][0] === "r") castling += "q";
+  }
+
+  // A board mutation invalidates any en-passant opportunity from the prior move.
+  return boardToFen(board, `${turn} ${castling || "-"} - 0 ${fullmove}`);
+}
+
 function rand(n: number): number {
   return Math.floor(Math.random() * n);
 }
@@ -189,12 +213,25 @@ export function applyChaosEvent(
 ): ChaosMutationResult {
   const board = fenToBoard(fen);
   const rest = getFenRest(fen);
+  const originalPlacement = fen.split(" ")[0];
+  const originalFireCells = [...existingFireCells];
+  const originalFrozenCells = [...existingFrozenCells];
+  const originalFogCells = [...existingFogCells];
   let detail = "";
   let fireCells = [...existingFireCells];
   let frozenCells = [...existingFrozenCells];
   let fogCells = [...existingFogCells];
+  const removedPieces: string[] = [];
 
   const isKing = (p: string | null) => p === "k" || p === "K";
+  const removeAt = (r: number, c: number): boolean => {
+    const piece = board[r][c];
+    if (!piece || isKing(piece)) return false;
+    removedPieces.push(piece);
+    board[r][c] = null;
+    frozenCells = frozenCells.filter((idx) => idx !== r * 8 + c);
+    return true;
+  };
   const nonKingPieces: [number, number][] = [];
   const emptySquares: [number, number][] = [];
 
@@ -218,12 +255,10 @@ export function applyChaosEvent(
           for (let dc = -1; dc <= 1; dc++) {
             const nr = r + dr, nc = c + dc;
             if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && !isKing(board[nr][nc])) {
-              if (board[nr][nc]) destroyed++;
-              board[nr][nc] = null;
+              if (removeAt(nr, nc)) destroyed++;
             }
           }
         }
-        board[r][c] = null; destroyed++;
       }
       detail = toExplode.length > 0 ? `${destroyed} pieces destroyed in ${toExplode.length} explosion(s)!` : "Fuses fizzled — no explosions.";
       break;
@@ -231,12 +266,22 @@ export function applyChaosEvent(
     case "teleport": {
       if (nonKingPieces.length && emptySquares.length) {
         const [r, c] = nonKingPieces[rand(nonKingPieces.length)];
-        const [nr, nc] = emptySquares[rand(emptySquares.length)];
+        const piece = board[r][c];
+        const eligibleTargets = emptySquares.filter(
+          ([er]) => piece?.toLowerCase() !== "p" || (er !== 0 && er !== 7)
+        );
+        if (!eligibleTargets.length) {
+          detail = "No legal room to teleport.";
+          break;
+        }
+        const [nr, nc] = eligibleTargets[rand(eligibleTargets.length)];
         const files = "abcdefgh";
         const from = `${files[c]}${8 - r}`;
         const to = `${files[nc]}${8 - nr}`;
-        board[nr][nc] = board[r][c];
+        board[nr][nc] = piece;
         board[r][c] = null;
+        const frozenIndex = frozenCells.indexOf(r * 8 + c);
+        if (frozenIndex >= 0) frozenCells[frozenIndex] = nr * 8 + nc;
         detail = `${board[nr][nc]?.toUpperCase()} teleported ${from} → ${to}`;
       } else detail = "No room to teleport.";
       break;
@@ -258,7 +303,7 @@ export function applyChaosEvent(
           if (Math.random() < 0.13) {
             fireCells.push(r * 8 + c);
             if (board[r][c] && !isKing(board[r][c]) && Math.random() < 0.5) {
-              board[r][c] = null; burned++;
+              if (removeAt(r, c)) burned++;
             }
           }
         }
@@ -294,7 +339,7 @@ export function applyChaosEvent(
         const [r, c] = nonKingPieces[rand(nonKingPieces.length)];
         const files = "abcdefgh";
         detail = `${board[r][c]?.toUpperCase()} on ${files[c]}${8 - r} vanished!`;
-        board[r][c] = null;
+        removeAt(r, c);
       } else detail = "Nothing to vanish.";
       break;
     }
@@ -322,12 +367,17 @@ export function applyChaosEvent(
     }
     case "shuffle": {
       const row = Math.random() < 0.5 ? 0 : 7;
-      const back = [...board[row]];
+      const back = board[row].map((piece, oldCol) => ({ piece, oldCol }));
       for (let i = back.length - 1; i > 0; i--) {
         const j = rand(i + 1);
         [back[i], back[j]] = [back[j], back[i]];
       }
-      board[row] = back;
+      board[row] = back.map(({ piece }) => piece);
+      frozenCells = frozenCells.map((idx) => {
+        if (Math.floor(idx / 8) !== row) return idx;
+        const newCol = back.findIndex(({ oldCol }) => oldCol === idx % 8);
+        return row * 8 + newCol;
+      });
       detail = `${row === 0 ? "Black" : "White"} back rank shuffled!`;
       break;
     }
@@ -361,22 +411,22 @@ export function applyChaosEvent(
       break;
     }
     case "time_warp": {
-      const startPositions: Record<string, string> = {
-        "a1":"R","b1":"N","c1":"B","d1":"Q","e1":"K","f1":"B","g1":"N","h1":"R",
-        "a8":"r","b8":"n","c8":"b","d8":"q","e8":"k","f8":"b","g8":"n","h8":"r",
-      };
       if (nonKingPieces.length) {
         const [r, c] = nonKingPieces[rand(nonKingPieces.length)];
         const files = "abcdefgh";
         const sq = `${files[c]}${8 - r}`;
         const piece = board[r][c];
-        board[r][c] = null;
         // put piece on random empty square in their half
-        const half = piece === piece?.toUpperCase() ? [5, 6, 7] : [0, 1, 2];
-        const opts = emptySquares.filter(([er]) => half.includes(er));
+        const half = piece === piece?.toUpperCase() ? [4, 5, 6, 7] : [0, 1, 2, 3];
+        const opts = emptySquares.filter(
+          ([er]) => half.includes(er) && (piece?.toLowerCase() !== "p" || (er !== 0 && er !== 7))
+        );
         if (opts.length) {
           const [nr, nc] = opts[rand(opts.length)];
+          board[r][c] = null;
           board[nr][nc] = piece;
+          const frozenIndex = frozenCells.indexOf(r * 8 + c);
+          if (frozenIndex >= 0) frozenCells[frozenIndex] = nr * 8 + nc;
           detail = `${piece?.toUpperCase()} warped from ${sq} back to ${files[nc]}${8 - nr}!`;
         } else detail = "Time warp found no destination.";
       } else detail = "Nothing to warp.";
@@ -384,17 +434,55 @@ export function applyChaosEvent(
     }
   }
 
-  // Validate the resulting FEN is legal enough to parse
-  const newFen = boardToFen(board, rest);
-
-  // Ensure kings still exist (safety net)
+  const boardMutated = boardToFen(board, rest).split(" ")[0] !== originalPlacement;
+  const newFen = normalizedFen(board, rest, boardMutated);
   const flat = board.flat();
   if (!flat.includes("K") || !flat.includes("k")) {
-    // Kings missing — abort mutation, return original
-    return { fen, detail: "Chaos contained itself — kings protected.", fireCells, frozenCells, fogCells };
+    return {
+      fen,
+      detail: "Chaos contained itself — kings protected.",
+      fireCells: originalFireCells,
+      frozenCells: originalFrozenCells,
+      fogCells: originalFogCells,
+      removedPieces: [],
+      boardMutated: false,
+    };
   }
 
-  return { fen: newFen, detail, fireCells, frozenCells, fogCells };
+  try {
+    new Chess(newFen);
+  } catch {
+    return {
+      fen,
+      detail: "Chaos contained itself — the resulting position was invalid.",
+      fireCells: originalFireCells,
+      frozenCells: originalFrozenCells,
+      fogCells: originalFogCells,
+      removedPieces: [],
+      boardMutated: false,
+    };
+  }
+
+  return { fen: newFen, detail, fireCells, frozenCells, fogCells, removedPieces, boardMutated };
+}
+
+export function applyFireDamage(fen: string, fireCells: number[]): { fen: string; removedPieces: string[] } {
+  const board = fenToBoard(fen);
+  const rest = getFenRest(fen);
+  const removedPieces: string[] = [];
+
+  for (const idx of fireCells) {
+    const row = Math.floor(idx / 8);
+    const col = idx % 8;
+    const piece = board[row]?.[col];
+    if (piece && piece !== "K" && piece !== "k") {
+      removedPieces.push(piece);
+      board[row][col] = null;
+    }
+  }
+
+  if (!removedPieces.length) return { fen, removedPieces };
+  return { fen: normalizedFen(board, rest, true), removedPieces };
 }
 
 export function getChaosChance(streak: number): number {

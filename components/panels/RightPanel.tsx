@@ -15,16 +15,16 @@ export default function RightPanel() {
   const { resetGame, forceChaos, lastEvent, moveHistory, isGameOver } = useGameStore();
 
   return (
-    <div style={{ width:224, display:"flex", flexDirection:"column", gap:10, paddingTop:4 }}>
+    <div className="right-panel" style={{ width:224, display:"flex", flexDirection:"column", gap:10, paddingTop:4 }}>
 
       {/* Actions */}
       <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
         <ActionBtn onClick={resetGame}                    c="#c9a84c" label="⚔  New Game" />
-        <ActionBtn onClick={()=>!isGameOver&&forceChaos()} c="#a78bfa" label="⚡  Force Chaos" />
+        <ActionBtn onClick={forceChaos} c="#a78bfa" label="⚡  Force Chaos" disabled={isGameOver} />
       </div>
 
       {/* Last event */}
-      <Card>
+      <Card style={{ flex:1 }}>
         <Label t="Last Chaos Event" />
         {lastEvent ? (
           <div className="ev-enter" style={{
@@ -41,7 +41,7 @@ export default function RightPanel() {
             </div>
             <div style={{ fontSize:11, color:"var(--text2)", lineHeight:1.55, marginBottom:8 }}>{lastEvent.detail}</div>
             <div style={{ fontSize:10, color:"var(--text3)", fontStyle:"italic", borderTop:`1px solid ${CC[lastEvent.event.cls]}22`, paddingTop:7 }}>
-              "{lastEvent.event.flavor}"
+              &ldquo;{lastEvent.event.flavor}&rdquo;
             </div>
           </div>
         ) : (
@@ -91,13 +91,13 @@ export default function RightPanel() {
   );
 }
 
-function ActionBtn({ onClick, c, label }: { onClick:()=>void; c:string; label:string }) {
+function ActionBtn({ onClick, c, label, disabled=false }: { onClick:()=>void; c:string; label:string; disabled?:boolean }) {
   return (
-    <button onClick={onClick} style={{
+    <button type="button" onClick={onClick} disabled={disabled} style={{
       display:"flex", alignItems:"center", justifyContent:"center", gap:6,
       width:"100%", padding:"11px 14px", borderRadius:8,
       border:`1px solid ${c}33`, background:`${c}0f`,
-      color:c, cursor:"pointer", fontSize:12, fontWeight:700,
+      color:c, cursor:disabled?"not-allowed":"pointer", opacity:disabled ? .5 : 1, fontSize:12, fontWeight:700,
       letterSpacing:".06em", textTransform:"uppercase", fontFamily:"inherit",
       transition:"all .15s",
     }}

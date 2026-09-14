@@ -1,5 +1,6 @@
 export type PieceColor = "w" | "b";
 export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
+export type DrawReason = "stalemate" | "insufficient-material" | "threefold-repetition" | "fifty-move" | "draw";
 
 export interface Square {
   row: number;
@@ -47,6 +48,7 @@ export interface GameState {
   isCheck: boolean;
   isCheckmate: boolean;
   isStalemate: boolean;
+  drawReason: DrawReason | null;
   isGameOver: boolean;
   lastEvent: ChaosEventResult | null;
   chaosChance: number;

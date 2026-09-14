@@ -47,12 +47,15 @@ function CapturedRow({ pieces }: { pieces:string[] }) {
 }
 
 export default function LeftPanel() {
-  const { turn, isCheck, capturedW, capturedB, isGameOver, chaosChance, totalChaosEvents, moveCount } = useGameStore();
+  const {
+    turn, isCheck, capturedW, capturedB, isGameOver, chaosChance,
+    totalChaosEvents, moveCount, fireTurnsLeft, frozenTurnsLeft, fogTurnsLeft,
+  } = useGameStore();
   const wA = turn==="w" && !isGameOver, bA = turn==="b" && !isGameOver;
   const wC = isCheck && turn==="w",    bC = isCheck && turn==="b";
 
   return (
-    <div style={{ width:224, display:"flex", flexDirection:"column", gap:10, paddingTop:4 }}>
+    <div className="left-panel" style={{ width:224, display:"flex", flexDirection:"column", gap:10, paddingTop:4 }}>
       <PlayerCard col="b" active={bA} check={bC} />
 
       <Card>
@@ -78,6 +81,13 @@ export default function LeftPanel() {
           <span>{Math.round(chaosChance*100)}% chance</span>
           <span>{totalChaosEvents} events fired</span>
         </div>
+        {(fireTurnsLeft > 0 || frozenTurnsLeft > 0 || fogTurnsLeft > 0) && (
+          <div style={{display:"flex",flexWrap:"wrap",gap:5,marginTop:10,paddingTop:9,borderTop:"1px solid var(--border)"}}>
+            {fireTurnsLeft > 0 && <EffectChip icon="🔥" label="Fire" turns={fireTurnsLeft} color="#fb923c" />}
+            {frozenTurnsLeft > 0 && <EffectChip icon="❄" label="Freeze" turns={frozenTurnsLeft} color="#93c5fd" />}
+            {fogTurnsLeft > 0 && <EffectChip icon="🌫" label="Fog" turns={fogTurnsLeft} color="#c4b5fd" />}
+          </div>
+        )}
       </Card>
 
       <Card>
@@ -90,7 +100,7 @@ export default function LeftPanel() {
       {/* Stats */}
       <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8 }}>
         {[
-          { v: moveCount-1, l:"Moves" },
+          { v: moveCount-1, l:"Half-moves" },
           { v: totalChaosEvents, l:"Events" },
           { v: totalChaosEvents>6?"🔥":"⚡", l:"Rating" },
         ].map(({v,l})=>(
@@ -101,5 +111,16 @@ export default function LeftPanel() {
         ))}
       </div>
     </div>
+  );
+}
+
+function EffectChip({ icon, label, turns, color }: { icon:string; label:string; turns:number; color:string }) {
+  return (
+    <span
+      title={`${label}: ${turns} turn${turns === 1 ? "" : "s"} left`}
+      style={{fontSize:10,color,padding:"3px 6px",border:`1px solid ${color}44`,background:`${color}10`,borderRadius:999,whiteSpace:"nowrap"}}
+    >
+      {icon} {label} · {turns}
+    </span>
   );
 }

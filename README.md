@@ -21,7 +21,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Zustand](https://img.shields.io/badge/Zustand-FF6B35?style=flat-square)](https://zustand-demo.pmnd.rs)
 [![chess.js](https://img.shields.io/badge/chess.js-16a34a?style=flat-square)](https://github.com/jhlywa/chess.js)
-[![Edge Runtime](https://img.shields.io/badge/Edge_Runtime-7c3aed?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/docs/functions/edge-functions)
+[![Vercel Functions](https://img.shields.io/badge/Vercel_Functions-7c3aed?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/docs/functions)
 
 <br/>
 
@@ -95,7 +95,7 @@ Events are weighted by rarity. The chaos chance starts at **22%** per move and c
 📈  Live chaos meter        Animated gradient bar showing current event probability
 📋  Move log                Full two-column PGN-style history
 🏆  Game stats              Moves, events, events-per-move, chaos rating
-☁  Edge API routes          /api/chaos-event + /api/game-summary on Vercel's edge network
+☁  Validated API routes     /api/chaos-event + /api/game-summary
 ```
 
 <br/>
@@ -124,8 +124,8 @@ chaos-chess/
 │
 ├── app/
 │   ├── api/
-│   │   ├── chaos-event/route.ts      ← Edge API: trigger & apply a chaos event
-│   │   └── game-summary/route.ts     ← Edge API: post-game stats endpoint
+│   │   ├── chaos-event/route.ts      ← API: trigger & apply a chaos event
+│   │   └── game-summary/route.ts     ← API: post-game stats endpoint
 │   ├── globals.css                   ← Design tokens + animation keyframes
 │   ├── layout.tsx
 │   └── page.tsx
@@ -226,7 +226,7 @@ npm i -g vercel
 vercel
 ```
 
-Vercel auto-detects Next.js. Edge runtime on the API routes works out of the box. Every push to `main` triggers a new deployment.
+Vercel auto-detects Next.js. Every push to `main` triggers a new deployment.
 
 <br/>
 
