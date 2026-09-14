@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/rishitbajaj/chaos-chess/main/public/favicon.ico" width="64" height="64" alt="logo" />
+<img src="./public/logo.svg" width="64" height="64" alt="Chaos Chess logo" />
 
 # ⚔ Chaos Chess
 
